@@ -8,7 +8,8 @@ INTERNAL_IP=$(ip -4 addr show docker0 | grep -Po 'inet \K[\d.]+')
 
 echo "BIVAC_TARGET_URL=s3:http://${INTERNAL_IP}:9000/testing" > .env
 
-docker compose up -d postgres minio
+docker compose up -d postgres s3
+docker compose exec -T s3 mkdir -p /data/testing
 
 sleep 30
 
@@ -18,7 +19,7 @@ docker compose up -d bivac
 
 docker compose exec -T bivac bivac backup docker_postgres_data
 
-docker compose run restic -q -r s3:http://${INTERNAL_IP}:9000/testing/${HOSTNAME}/docker_postgres_data/ dump latest /var/lib/docker/volumes/docker_postgres_data/_data/backups/all.sql > postgres_dump.sql
+docker compose run --rm -T restic -q -r s3:http://${INTERNAL_IP}:9000/testing/${HOSTNAME}/docker_postgres_data/ dump latest /var/lib/docker/volumes/docker_postgres_data/_data/backups/all.sql > postgres_dump.sql
 
 docker compose exec -T bivac bash -c "restic -q -r s3:http://${INTERNAL_IP}:9000/testing/${HOSTNAME}/docker_postgres_data/ dump latest /var/lib/docker/volumes/docker_postgres_data/_data/backups/all.sql > /data/postgres_dump.sql"
 

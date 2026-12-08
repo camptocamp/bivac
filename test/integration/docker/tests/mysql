@@ -8,7 +8,8 @@ INTERNAL_IP=$(ip -4 addr show docker0 | grep -Po 'inet \K[\d.]+')
 
 echo "BIVAC_TARGET_URL=s3:http://${INTERNAL_IP}:9000/testing" > .env
 
-docker compose up -d mysql minio
+docker compose up -d mysql s3
+docker compose exec -T s3 mkdir -p /data/testing
 
 sleep 30
 
