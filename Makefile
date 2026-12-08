@@ -21,22 +21,22 @@ docker-images: clean
 	@if [ -z "$(IMAGE_NAME)" ]; then echo "IMAGE_NAME cannot be empty."; exit 1; fi
 	export IMAGE_NAME=$(IMAGE_NAME)
 	# Linux/amd64
-	docker build --no-cache --pull -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-amd64 \
+	docker build --no-cache --pull --provenance=false -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-amd64 \
 		--build-arg GO_VERSION=$(GO_VERSION) \
 		--build-arg GOOS=linux --build-arg GOARCH=amd64 .
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)-linux-amd64
 	# Linux/386
-	docker build --no-cache --pull -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-386 \
+	docker build --no-cache --pull --provenance=false -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-386 \
 		--build-arg GO_VERSION=${GO_VERSION} \
 		--build-arg GOOS=linux --build-arg GOARCH=386 .
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)-linux-386
 	# Linux/arm
-	docker build --no-cache --pull -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-arm \
+	docker build --no-cache --pull --provenance=false -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-arm \
 		--build-arg GO_VERSION=${GO_VERSION} \
 		--build-arg GOOS=linux --build-arg GOARCH=arm --build-arg GOARM=7 .
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)-linux-arm
 	# Linux/arm64
-	docker build --no-cache --pull -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-arm64 \
+	docker build --no-cache --pull --provenance=false -t $(IMAGE_NAME):$(IMAGE_VERSION)-linux-arm64 \
 		--build-arg GO_VERSION=${GO_VERSION} \
 		--build-arg GOOS=linux --build-arg GOARCH=arm64 --build-arg GOARM=7 .
 	docker push $(IMAGE_NAME):$(IMAGE_VERSION)-linux-arm64
