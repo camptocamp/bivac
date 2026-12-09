@@ -1,11 +1,14 @@
-version: '3.3'
 services:
-  minio:
-    image: minio/minio
+  s3:
+    image: rustfs/rustfs:1.0.6
+    user: "0:0"
     environment:
-      MINIO_ACCESS_KEY: the_access_key
-      MINIO_SECRET_KEY: the_secret_key
-    command: server /data/minio
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_ACCESS_KEY: the_access_key
+      RUSTFS_SECRET_KEY: the_secret_key
+    volumes:
+      - s3_data:/data
     ports:
       - "9000:9000"
 
@@ -34,7 +37,7 @@ services:
     restart: always
 
   mysql:
-    image: mysql
+    image: mysql:8.0
     volumes:
       - mysql_data:/var/lib/mysql
     restart: always
@@ -43,7 +46,7 @@ services:
       MYSQL_DATABASE: bivac
 
   postgres:
-    image: postgres
+    image: postgres:17
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: always
@@ -62,3 +65,4 @@ volumes:
   mysql_data: {}
   postgres_data: {}
   raw_data: {}
+  s3_data: {}
