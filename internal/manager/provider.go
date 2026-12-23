@@ -73,8 +73,8 @@ func (providers *Providers) GetProvider(o orchestrators.Orchestrator, v *volume.
 
 	var stdout string
 	for _, container := range containers {
-		fullDetectionCmd = strings.Replace(fullDetectionCmd, "$volume", container.Path, -1)
-		stdout, err = o.ContainerExec(container, []string{"bash", "-c", fullDetectionCmd})
+		containerDetectionCmd := strings.Replace(fullDetectionCmd, "$volume", container.Path, -1)
+		stdout, err = o.ContainerExec(container, []string{"bash", "-c", containerDetectionCmd})
 		if err != nil {
 			err = nil
 			continue
@@ -99,10 +99,11 @@ func RunCmd(p Provider, o orchestrators.Orchestrator, v *volume.Volume, cmd, cmd
 		return err
 	}
 
+	origCmd := cmd
 	cmdSuccess := false
 	var stdout string
 	for _, container := range containers {
-		cmd = strings.Replace(cmd, "$volume", container.Path, -1)
+		cmd = strings.Replace(origCmd, "$volume", container.Path, -1)
 
 		stdout, err = o.ContainerExec(container, []string{"bash", "-c", cmd})
 		if err == nil {
